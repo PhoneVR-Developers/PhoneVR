@@ -257,6 +257,9 @@ public class ALVRActivity extends AppCompatActivity
     public void onRequestPermissionsResult(
             int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode != PERMISSIONS_REQUEST_CODE) {
+            return;
+        }
         if (!isReadExternalStorageEnabled()) {
             Toast.makeText(this, R.string.read_storage_permission, Toast.LENGTH_LONG).show();
             if (!ActivityCompat.shouldShowRequestPermissionRationale(
